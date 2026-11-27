@@ -1,13 +1,19 @@
 import { Button, Input } from "../components/ui";
 import { useNavigate } from "react-router";
+import { login } from "../service/authService";
 
 export default function Login() {
   const navigate = useNavigate();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    localStorage.setItem("token", "qualquer coisa");
-    navigate("/private/main");
+    login("ed@teste.com", "12345678")
+      .then(() => {
+        navigate("/private/main");
+      })
+      .catch((error) => {
+        console.error("Login failed:", error);
+      });
   }
 
   return (
